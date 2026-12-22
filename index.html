@@ -25,7 +25,7 @@
     background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);font-size:13px;letter-spacing:.08em}
   .weather b{font-size:15px}
 
-  main{max-width:1180px;margin:0 auto;padding:15svh clamp(20px,4vw,48px) 150px;text-align:center}
+  main{max-width:1180px;margin:0 auto;padding:11svh clamp(20px,4vw,48px) 150px;text-align:center}
   .greet{font-size:14px;letter-spacing:.55em;text-indent:.55em;color:var(--moon);text-shadow:0 2px 16px rgba(0,0,0,.6)}
   .clock{margin-top:14px;font-size:clamp(76px,14vw,168px);font-weight:200;letter-spacing:.04em;line-height:1;
     text-shadow:0 18px 70px rgba(0,0,0,.55);font-variant-numeric:tabular-nums}
@@ -101,7 +101,7 @@
   }
 
   /* cosmos rotating gallery */
-  .cosmos{margin-top:76px;text-align:center}
+  .cosmos{margin-top:0;text-align:center}
   .cosmos .ct{font-size:11px;letter-spacing:.6em;text-indent:.6em;color:var(--moon)}
   .cosmos h2{margin-top:16px;font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:.14em;text-indent:.14em}
   .cosmos .cs{margin-top:14px;font-size:13px;letter-spacing:.3em;text-indent:.3em;color:var(--muted);font-weight:300}
@@ -162,6 +162,12 @@
 </div>
 
 <main>
+<section class="cosmos reveal">
+    <div class="ct">COSMOS · MY COLLECTION</div>
+    <h2>我喜欢的世界</h2>
+    <div class="cs">雪山 · 湖 · 海 · 星空 — 拖动可以转</div>
+    <div class="stage" id="stage"><div class="ring3d" id="ring3d"></div></div>
+  </section>
   <div class="greet" id="greet">晚上好</div>
   <div class="clock" id="clock">--:--</div>
   <div class="date" id="date"></div>
@@ -214,12 +220,6 @@
     <span class="sc-go"><span>进入放映厅</span><i aria-hidden="true">↗</i></span>
   </a>
 
-  <section class="cosmos reveal">
-    <div class="ct">COSMOS · MY COLLECTION</div>
-    <h2>我喜欢的世界</h2>
-    <div class="cs">雪山 · 湖 · 海 · 星空 — 拖动可以转</div>
-    <div class="stage" id="stage"><div class="ring3d" id="ring3d"></div></div>
-  </section>
 
   <div id="groups"></div>
 </main>
