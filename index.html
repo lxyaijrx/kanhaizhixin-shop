@@ -83,10 +83,11 @@
   .app{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 6px 16px;border-radius:24px;
     transition:background .35s,transform .45s cubic-bezier(.16,.84,.24,1)}
   .app:hover{background:rgba(255,255,255,.1);backdrop-filter:blur(14px);transform:translateY(-5px)}
-  .app .ic{width:62px;height:62px;border-radius:19px;display:flex;align-items:center;justify-content:center;
-    font-size:25px;font-weight:800;color:#0a0c16;background:var(--grad);
-    box-shadow:0 16px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.55);
-    transition:transform .45s cubic-bezier(.16,.84,.24,1)}
+  .app .ic{position:relative;width:62px;height:62px;border-radius:19px;display:flex;align-items:center;justify-content:center;
+    font-size:25px;font-weight:800;color:#0a0c16;background:linear-gradient(150deg,#ffffff,#e9ecf4);
+    box-shadow:0 16px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.8);
+    transition:transform .45s cubic-bezier(.16,.84,.24,1);overflow:hidden}
+  .app .ic img{position:absolute;width:74%;height:74%;object-fit:contain}
   .app:hover .ic{transform:scale(1.1) rotate(-3deg)}
   .app .nm{font-size:13px;letter-spacing:.06em;text-shadow:0 2px 12px rgba(0,0,0,.65);white-space:nowrap}
 
@@ -96,9 +97,10 @@
     border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(24px) saturate(1.5);
     box-shadow:0 26px 60px rgba(0,0,0,.45);max-width:94vw;overflow-x:auto;scrollbar-width:none}
   .dock::-webkit-scrollbar{display:none}
-  .dock a{width:54px;height:54px;flex:none;border-radius:17px;display:flex;align-items:center;justify-content:center;
-    font-size:21px;font-weight:800;color:#0a0c16;background:var(--grad);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.55);transition:transform .35s cubic-bezier(.16,.84,.24,1)}
+  .dock a{position:relative;width:54px;height:54px;flex:none;border-radius:17px;display:flex;align-items:center;justify-content:center;
+    font-size:21px;font-weight:800;color:#0a0c16;background:linear-gradient(150deg,#ffffff,#e9ecf4);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8);transition:transform .35s cubic-bezier(.16,.84,.24,1);overflow:hidden}
+  .dock a img{position:absolute;width:74%;height:74%;object-fit:contain}
   .dock a:hover{transform:translateY(-10px) scale(1.14)}
   .dock .sep{width:1px;background:rgba(255,255,255,.25);margin:6px 4px;flex:none}
 
@@ -275,13 +277,20 @@
       ["设","Awwwards","https://www.awwwards.com",G("#ffb3d9","#c93c8f")]
     ]]
   ];
+  // real brand icons with letter fallback
+  const iconImg=url=>{
+    const host=new URL(url).hostname;
+    return `<img alt="" loading="lazy" src="https://favicon.im/${host}?larger=true"
+      onerror="this.onerror=null;this.src='https://icons.duckduckgo.com/ip3/${host}.ico'"
+      onload="if(this.naturalWidth<8)this.remove()">`;
+  };
   const box=document.getElementById("groups");
   groups.forEach(([title,en,apps])=>{
     const sec=document.createElement("section");sec.className="group reveal";
     sec.innerHTML=`<div class="ghead"><h2>${title}</h2><span class="rule"></span><span>${en}</span></div>
       <div class="icons">${apps.map(([ic,nm,url,grad])=>
-        `<a class="app" href="${url}" target="_blank" rel="noopener" style="--grad:${grad}">
-           <span class="ic">${ic}</span><span class="nm">${nm}</span></a>`).join("")}</div>`;
+        `<a class="app" href="${url}" target="_blank" rel="noopener">
+           <span class="ic">${ic}${iconImg(url)}</span><span class="nm">${nm}</span></a>`).join("")}</div>`;
     box.appendChild(sec);
   });
 
@@ -298,7 +307,7 @@
     ["码","GitHub","https://github.com/lxyaijrx/kanhaizhixin-shop",G("#e8e8f0","#8a8aa0")]
   ];
   document.getElementById("dock").innerHTML=dockApps.map(a=>a?
-    `<a href="${a[2]}" target="_blank" rel="noopener" title="${a[1]}" style="--grad:${a[3]}">${a[0]}</a>`:
+    `<a href="${a[2]}" target="_blank" rel="noopener" title="${a[1]}">${a[0]}${iconImg(a[2])}</a>`:
     `<span class="sep"></span>`).join("");
 
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.08});
