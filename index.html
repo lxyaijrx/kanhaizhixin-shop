@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>月屿 · MOONISLE</title>
+<title>月屿 · 我的小站</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   :root{--bg:#05060c;--ink:#f3f1ea;--muted:rgba(243,241,234,.55);--line:rgba(255,255,255,.1);
@@ -13,200 +13,251 @@
   ::selection{background:var(--moon);color:#0a0c16}
   a{color:inherit;text-decoration:none}
 
-  /* night sky */
-  .sky{position:fixed;inset:0;z-index:-3;background:
-    radial-gradient(900px 600px at 78% 8%,rgba(240,227,192,.13),transparent 55%),
-    radial-gradient(1000px 700px at 8% 90%,rgba(159,216,255,.12),transparent 60%),
-    radial-gradient(800px 560px at 55% 55%,rgba(201,168,255,.09),transparent 60%),
-    linear-gradient(180deg,#070912,#05060c 60%,#030409)}
-  .moon{position:fixed;top:7vh;right:9vw;width:clamp(90px,13vw,170px);aspect-ratio:1;border-radius:50%;z-index:-2;
-    background:radial-gradient(circle at 36% 34%,#fffaf0,#f0e3c0 58%,#c9b384);
-    box-shadow:0 0 60px 18px rgba(240,227,192,.28),0 0 160px 60px rgba(240,227,192,.12);
-    animation:moonrise 2.4s cubic-bezier(.16,.84,.24,1) both}
-  @keyframes moonrise{from{transform:translateY(46px);opacity:0}to{transform:none;opacity:1}}
-  .stars{position:fixed;inset:0;z-index:-2;pointer-events:none}
-  .stars i{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--d,3s) ease-in-out infinite}
-  @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.95}}
-  .sea{position:fixed;left:0;right:0;bottom:0;height:26vh;z-index:-1;pointer-events:none;
-    background:linear-gradient(180deg,transparent,rgba(159,216,255,.07) 55%,rgba(5,6,12,.9));
-    -webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}
+  #bg{position:fixed;inset:0;z-index:-3;width:100%;height:100%}
+  .veil{position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+    radial-gradient(900px 560px at 80% 6%,rgba(240,227,192,.12),transparent 55%),
+    linear-gradient(180deg,rgba(5,6,12,.25),rgba(5,6,12,.72) 62%,#05060c)}
   .grain{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
 
-  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:28px clamp(22px,5vw,64px)}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;
+    padding:24px clamp(22px,5vw,64px);background:linear-gradient(180deg,rgba(5,6,12,.72),transparent);backdrop-filter:blur(4px)}
   .logo{font-size:19px;font-weight:700;letter-spacing:.42em}
   .logo small{display:block;font-size:9px;font-weight:300;letter-spacing:.62em;color:var(--muted);margin-top:5px}
-  .links{display:flex;gap:40px;font-size:12.5px;letter-spacing:.3em;color:var(--muted)}
+  .links{display:flex;gap:36px;font-size:12.5px;letter-spacing:.3em;color:var(--muted)}
   .links a{transition:color .3s}.links a:hover{color:#fff}
-  @media(max-width:720px){.links{display:none}}
+  @media(max-width:760px){.links{display:none}}
 
-  /* hero + stacked deck */
-  .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-    padding:140px 22px 70px;position:relative}
-  .kicker{font-size:11px;letter-spacing:.65em;text-indent:.65em;color:var(--moon);animation:fadeup 1.2s .2s both}
-  h1{margin-top:26px;font-size:clamp(84px,17vw,220px);font-weight:850;letter-spacing:.14em;text-indent:.14em;line-height:1.05;
-    background:linear-gradient(180deg,#fffdf6 20%,var(--moon) 58%,rgba(240,227,192,.35));
-    -webkit-background-clip:text;background-clip:text;color:transparent;animation:fadeup 1.3s .35s both}
-  .en{margin-top:18px;font-size:clamp(11px,1.7vw,15px);letter-spacing:1.05em;text-indent:1.05em;color:var(--muted);font-weight:300;animation:fadeup 1.3s .5s both}
-  .sub{margin-top:28px;color:var(--muted);line-height:2;font-weight:300;font-size:15.5px;animation:fadeup 1.3s .65s both}
-  @keyframes fadeup{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+  .hero{min-height:92svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:140px 22px 60px}
+  .clock{font-size:clamp(15px,2.2vw,19px);letter-spacing:.5em;text-indent:.5em;color:var(--moon);font-weight:300}
+  .date{margin-top:12px;font-size:12px;letter-spacing:.42em;text-indent:.42em;color:var(--muted)}
+  h1{margin-top:34px;font-size:clamp(80px,16vw,200px);font-weight:850;letter-spacing:.16em;text-indent:.16em;line-height:1.05;
+    background:linear-gradient(180deg,#fffdf6 18%,var(--moon) 58%,rgba(240,227,192,.32));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 22px 60px rgba(240,227,192,.18))}
+  .en{margin-top:16px;font-size:clamp(11px,1.7vw,15px);letter-spacing:1.05em;text-indent:1.05em;color:var(--muted);font-weight:300}
+  .sub{margin-top:26px;color:var(--muted);line-height:2;font-weight:300;font-size:15.5px}
+  .search{margin-top:46px;width:min(620px,92vw);display:flex;gap:10px;padding:8px;border-radius:999px;
+    background:rgba(255,255,255,.055);border:1px solid var(--line);backdrop-filter:blur(16px)}
+  .search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font-size:15px;padding:10px 20px;font-family:inherit;min-width:0}
+  .search input::placeholder{color:rgba(243,241,234,.38)}
+  .search button{padding:12px 30px;border:none;border-radius:999px;cursor:pointer;font-family:inherit;
+    font-size:13px;font-weight:650;letter-spacing:.28em;text-indent:.28em;color:#0a0c16;
+    background:linear-gradient(118deg,var(--moon),#d9bd85);transition:transform .3s}
+  .search button:hover{transform:translateY(-1px)}
+  .quick{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .quick a{padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.045);
+    backdrop-filter:blur(10px);font-size:13px;letter-spacing:.18em;transition:.3s}
+  .quick a:hover{border-color:rgba(240,227,192,.6);color:var(--moon);transform:translateY(-2px)}
 
-  .deck-wrap{margin-top:64px;animation:fadeup 1.4s .8s both}
-  .deck{position:relative;width:min(340px,78vw);aspect-ratio:3/4.1;margin:0 auto;perspective:1200px}
-  .card{position:absolute;inset:0;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.22);
-    box-shadow:0 34px 80px rgba(0,0,0,.62);cursor:pointer;transform-origin:50% 115%;
-    transition:transform .85s cubic-bezier(.16,.84,.24,1),opacity .6s;will-change:transform}
-  .card .art{position:absolute;inset:0}
-  .card .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,12,.05) 40%,rgba(5,6,12,.82))}
-  .card .info{position:absolute;left:24px;right:24px;bottom:24px;text-align:left;z-index:2}
-  .card .cat{font-size:10.5px;letter-spacing:.45em;color:rgba(255,255,255,.75)}
-  .card h3{margin-top:10px;font-size:25px;font-weight:750;letter-spacing:.06em}
-  .card .row{margin-top:14px;display:flex;justify-content:space-between;align-items:center}
-  .card .price{font-size:21px;font-weight:800}
-  .card .price small{font-size:11px;color:var(--muted);font-weight:400;margin-left:4px}
-  .card .want{padding:8px 19px;border-radius:999px;border:1px solid rgba(255,255,255,.4);font-size:12px;letter-spacing:.24em;background:rgba(255,255,255,.08);backdrop-filter:blur(6px)}
-  .card .no{position:absolute;top:20px;left:24px;z-index:2;font-size:11px;letter-spacing:.45em;color:rgba(255,255,255,.85)}
-  .ring{position:absolute;border:1.5px solid rgba(255,255,255,.4);border-radius:50%}
-  .orb{position:absolute;border-radius:50%}
-  .star{position:absolute;color:#fff;text-shadow:0 0 16px #fff}
-  .g1{background:linear-gradient(160deg,#0d2c52,#16406e 50%,#43307a)}
-  .g2{background:linear-gradient(160deg,#33174f,#5a2168 52%,#8f2f5e)}
-  .g3{background:linear-gradient(160deg,#0b343c,#11524e 52%,#22406e)}
-  .g4{background:linear-gradient(160deg,#3a2a12,#6e521f 52%,#8f6a2a)}
-  .g5{background:linear-gradient(160deg,#14224a,#2a2a6e 52%,#5e2a7a)}
-  .g6{background:linear-gradient(160deg,#0a2e22,#14523e 52%,#1d4a5e)}
-  .g7{background:linear-gradient(160deg,#3a1220,#6e1f38 52%,#8f2a4a)}
-  .g8{background:linear-gradient(160deg,#101c3a,#1d346e 52%,#2a5e7a)}
-  .g9{background:linear-gradient(160deg,#2e1a3a,#4a2a6e 52%,#7a3a8f)}
-  .g10{background:linear-gradient(160deg,#33270f,#5e4a1d 52%,#7a6a2a)}
+  section{max-width:1240px;margin:0 auto;padding:96px clamp(22px,5vw,64px) 8px}
+  .shead{display:flex;align-items:baseline;gap:24px;margin-bottom:42px}
+  .shead .no{font-size:12px;letter-spacing:.4em;color:var(--moon)}
+  .shead h2{font-size:clamp(30px,4.6vw,50px);font-weight:800;letter-spacing:.08em}
+  .shead .rule{flex:1;height:1px;background:var(--line)}
+  .shead .en2{font-size:10.5px;letter-spacing:.5em;color:var(--muted)}
+  @media(max-width:720px){.shead .en2{display:none}}
 
-  .deck-hint{margin-top:38px;font-size:11px;letter-spacing:.5em;text-indent:.5em;color:var(--muted)}
-  .dots{margin-top:18px;display:flex;gap:9px;justify-content:center}
-  .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22);transition:.4s}
-  .dots i.on{background:var(--moon);box-shadow:0 0 12px var(--moon);transform:scale(1.25)}
-  .shuffle{margin-top:30px;padding:15px 36px;border-radius:999px;border:1px solid rgba(240,227,192,.45);color:var(--moon);
-    background:rgba(240,227,192,.06);backdrop-filter:blur(8px);font-size:13px;letter-spacing:.32em;text-indent:.32em;cursor:pointer;transition:.35s;font-family:inherit}
-  .shuffle:hover{background:var(--moon);color:#0a0c16}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:680px){.grid{grid-template-columns:repeat(2,1fr)}}
+  .tile{position:relative;border:1px solid var(--line);border-radius:24px;padding:30px 24px 26px;overflow:hidden;
+    background:rgba(255,255,255,.04);backdrop-filter:blur(14px);
+    transition:transform .5s cubic-bezier(.16,.84,.24,1),border-color .5s,box-shadow .5s}
+  .tile::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .5s;
+    background:radial-gradient(420px 240px at var(--mx,50%) var(--my,0%),var(--glow,rgba(159,216,255,.18)),transparent 65%)}
+  .tile:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.3);box-shadow:0 28px 60px rgba(0,0,0,.5)}
+  .tile:hover::before{opacity:1}
+  .tile .ic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+    font-size:21px;font-weight:800;color:#0a0c16;background:var(--grad,linear-gradient(135deg,var(--a),var(--b)));
+    box-shadow:0 12px 30px rgba(0,0,0,.4);position:relative;z-index:1}
+  .tile h3{margin-top:20px;font-size:18px;font-weight:700;letter-spacing:.06em;position:relative;z-index:1}
+  .tile p{margin-top:8px;font-size:13px;line-height:1.75;color:var(--muted);font-weight:300;position:relative;z-index:1}
+  .tile .go{margin-top:18px;font-size:11px;letter-spacing:.4em;color:var(--moon);position:relative;z-index:1}
 
-  /* manifesto */
-  .manifesto{padding:150px 24px 60px;text-align:center;max-width:1050px;margin:0 auto}
-  .manifesto .small{font-size:11px;letter-spacing:.6em;color:var(--moon);margin-bottom:38px}
-  .manifesto h2{font-size:clamp(34px,6vw,70px);font-weight:820;line-height:1.5;letter-spacing:.06em}
+  .manifesto{padding:140px 24px 40px;text-align:center;max-width:1050px;margin:0 auto}
+  .manifesto .small{font-size:11px;letter-spacing:.6em;color:var(--moon);margin-bottom:36px}
+  .manifesto h2{font-size:clamp(32px,5.6vw,66px);font-weight:820;line-height:1.5;letter-spacing:.06em}
   .manifesto h2 .dim{color:rgba(255,255,255,.26)}
   .manifesto h2 .gold{color:var(--moon)}
-  .stats{display:flex;justify-content:center;gap:clamp(38px,8vw,110px);margin-top:80px;flex-wrap:wrap}
-  .stats b{display:block;font-size:clamp(34px,4.6vw,54px);font-weight:850}
-  .stats span{font-size:11px;letter-spacing:.42em;color:var(--muted)}
 
-  footer{border-top:1px solid var(--line);margin-top:110px;padding:64px clamp(22px,5vw,64px) 44px;text-align:center}
-  .foot-big{font-size:clamp(58px,12vw,160px);font-weight:900;letter-spacing:.3em;text-indent:.3em;line-height:1.1;
+  footer{border-top:1px solid var(--line);margin-top:100px;padding:60px clamp(22px,5vw,64px) 42px;text-align:center}
+  .foot-big{font-size:clamp(54px,11vw,146px);font-weight:900;letter-spacing:.3em;text-indent:.3em;line-height:1.1;
     color:transparent;-webkit-text-stroke:1.5px rgba(240,227,192,.35);transition:.6s}
   .foot-big:hover{-webkit-text-stroke-color:rgba(240,227,192,.85)}
-  .foot-row{margin-top:40px;display:flex;justify-content:center;gap:18px 44px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;letter-spacing:.24em;font-weight:300}
+  .foot-row{margin-top:38px;display:flex;justify-content:center;gap:16px 42px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;letter-spacing:.24em;font-weight:300}
 
-  .reveal{opacity:0;transform:translateY(44px);transition:opacity 1s ease,transform 1s cubic-bezier(.16,.84,.24,1)}
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s cubic-bezier(.16,.84,.24,1)}
   .reveal.in{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="sky"></div><div class="moon"></div><div class="stars" id="stars"></div><div class="sea"></div><div class="grain"></div>
+<canvas id="bg"></canvas><div class="veil"></div><div class="grain"></div>
 
 <nav>
   <div class="logo">月屿<small>MOONISLE</small></div>
-  <div class="links"><a href="#deck">精选</a><a href="#about">宣言</a><a href="#about">联系</a></div>
-  <div class="links"><a href="#deck">EST. 2026</a></div>
+  <div class="links"><a href="#watch">看剧</a><a href="#play">娱乐</a><a href="#tools">工具</a><a href="#mine">我的</a></div>
+  <div class="links"><a href="#watch">EST. 2026</a></div>
 </nav>
 
 <header class="hero">
-  <div class="kicker">COLLECT WHAT YOU LOVE</div>
+  <div class="clock" id="clock">--:--:--</div>
+  <div class="date" id="date"></div>
   <h1>月屿</h1>
-  <div class="en">MOONISLE</div>
-  <p class="sub">月亮落在岛上，喜欢落在手里。</p>
-
-  <div class="deck-wrap" id="deck">
-    <div class="deck" id="deckEl"></div>
-    <div class="dots" id="dots"></div>
-    <div class="deck-hint">点卡片 · 翻下一张</div>
-    <button class="shuffle" id="shuffleBtn">洗 牌</button>
+  <div class="en">MOONISLE · MY LITTLE WORLD</div>
+  <p class="sub">我的小站。看剧、听歌、逛逛，都从这里出发。</p>
+  <form class="search" id="searchForm">
+    <input id="q" type="text" placeholder="想搜什么？片名、歌名、随便什么…" autocomplete="off">
+    <button type="submit">搜索</button>
+  </form>
+  <div class="quick">
+    <a href="https://www.bilibili.com" target="_blank" rel="noopener">哔哩哔哩</a>
+    <a href="https://v.qq.com" target="_blank" rel="noopener">腾讯视频</a>
+    <a href="https://www.douyin.com" target="_blank" rel="noopener">抖音</a>
+    <a href="https://music.163.com" target="_blank" rel="noopener">网易云音乐</a>
   </div>
 </header>
 
-<div class="manifesto reveal" id="about">
+<section id="watch">
+  <div class="shead reveal"><span class="no">01</span><h2>看电视 · 电影</h2><span class="rule"></span><span class="en2">WATCH</span></div>
+  <div class="grid" id="watchGrid"></div>
+</section>
+
+<section id="play">
+  <div class="shead reveal"><span class="no">02</span><h2>听歌 · 刷着玩</h2><span class="rule"></span><span class="en2">PLAY</span></div>
+  <div class="grid" id="playGrid"></div>
+</section>
+
+<section id="tools">
+  <div class="shead reveal"><span class="no">03</span><h2>常用工具</h2><span class="rule"></span><span class="en2">TOOLS</span></div>
+  <div class="grid" id="toolsGrid"></div>
+</section>
+
+<section id="mine">
+  <div class="shead reveal"><span class="no">04</span><h2>我的地盘</h2><span class="rule"></span><span class="en2">MINE</span></div>
+  <div class="grid" id="mineGrid"></div>
+</section>
+
+<div class="manifesto reveal">
   <div class="small">MANIFESTO</div>
   <h2><span class="dim">岛不大，</span><br>装的全是<span class="gold">月光</span>。</h2>
-  <div class="stats">
-    <div><b>100%</b><span>正版保障</span></div>
-    <div><b>48H</b><span>极速发货</span></div>
-    <div><b>1V1</b><span>实物确认</span></div>
-  </div>
 </div>
 
 <footer>
   <div class="foot-big">月屿</div>
-  <div class="foot-row"><span>MOONISLE © 2026</span><span>把喜欢装进口袋</span><span>闲鱼 / 微信 均可成交</span></div>
+  <div class="foot-row"><span>MOONISLE © 2026</span><span>我的小站 · 慢慢长大</span></div>
 </footer>
 
 <script>
-  // stars
-  const sky=document.getElementById("stars");
-  for(let i=0;i<130;i++){
-    const s=document.createElement("i"),z=Math.random()*2+1;
-    s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*72}%;width:${z}px;height:${z}px;--d:${2.2+Math.random()*3.4}s;animation-delay:${-Math.random()*4}s`;
-    sky.appendChild(s);
-  }
+  // animated night-sea background (video-like)
+  const cv=document.getElementById("bg"),ctx=cv.getContext("2d");
+  let W,H,stars=[],t=0;
+  function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+    stars=Array.from({length:170},()=>({x:Math.random()*W,y:Math.random()*H*.72,r:Math.random()*1.6+.4,p:Math.random()*6.28,s:.4+Math.random()}));}
+  resize();addEventListener("resize",resize);
+  (function draw(){
+    t+=.008;ctx.clearRect(0,0,W,H);
+    // moon
+    const mx=W*.82,my=H*.16,mr=Math.min(W,H)*.075;
+    const halo=ctx.createRadialGradient(mx,my,mr*.4,mx,my,mr*4.2);
+    halo.addColorStop(0,"rgba(240,227,192,.34)");halo.addColorStop(1,"rgba(240,227,192,0)");
+    ctx.fillStyle=halo;ctx.beginPath();ctx.arc(mx,my,mr*4.2,0,6.29);ctx.fill();
+    const mg=ctx.createRadialGradient(mx-mr*.35,my-mr*.35,mr*.1,mx,my,mr);
+    mg.addColorStop(0,"#fffaf0");mg.addColorStop(.6,"#f0e3c0");mg.addColorStop(1,"#c9b384");
+    ctx.fillStyle=mg;ctx.beginPath();ctx.arc(mx,my,mr,0,6.29);ctx.fill();
+    // stars
+    stars.forEach(s=>{ctx.globalAlpha=.25+.7*Math.abs(Math.sin(t*s.s+s.p));
+      ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.29);ctx.fill();});
+    ctx.globalAlpha=1;
+    // waves
+    for(let k=0;k<4;k++){
+      ctx.beginPath();
+      const base=H*(.8+k*.055),amp=9+k*6;
+      for(let x=0;x<=W;x+=8){
+        const y=base+Math.sin(x*.006+t*(1+k*.35)+k*1.7)*amp+Math.sin(x*.017-t*1.4)*amp*.35;
+        x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      }
+      ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();
+      ctx.fillStyle=`rgba(${90+k*22},${140+k*16},${210-k*18},${.05+k*.035})`;ctx.fill();
+    }
+    // moon reflection
+    for(let i=0;i<42;i++){
+      const y=H*.8+i*(H*.2/42),w=(14+i*2.4)*(0.7+0.3*Math.sin(t*2.4+i));
+      ctx.fillStyle=`rgba(240,227,192,${.16*(1-i/46)})`;
+      ctx.fillRect(mx-w/2+Math.sin(t*1.8+i*1.3)*10,y,w,2);
+    }
+    requestAnimationFrame(draw);
+  })();
 
-  // stacked deck
-  const items=[
-    {g:"g1",cat:"徽章 / BADGE",name:"深海之心 · 限定徽章",price:36,art:'<span class="ring" style="width:280px;height:280px;right:-80px;top:-90px"></span><span class="orb" style="width:104px;height:104px;left:52px;top:110px;background:radial-gradient(circle at 32% 30%,#e6f6ff,#9fd8ff 55%,#2a6ea8)"></span><span class="star" style="right:64px;top:150px;font-size:18px">✦</span>'},
-    {g:"g2",cat:"立牌 / STAND",name:"星梦系列 · 亚克力立牌",price:58,art:'<span class="ring" style="width:320px;height:320px;left:-120px;bottom:-40px"></span><span class="orb" style="width:126px;height:126px;right:56px;top:96px;background:radial-gradient(circle at 32% 30%,#ffe6f4,#ffb3d9 55%,#8a2a63)"></span><span class="star" style="left:66px;top:120px;font-size:15px">✦</span>'},
-    {g:"g3",cat:"收藏卡 / CARD",name:"金色传说 · 收藏卡",price:25,art:'<span class="ring" style="width:220px;height:220px;right:30px;top:70px;border-color:rgba(240,227,192,.6)"></span><span class="orb" style="width:90px;height:90px;left:64px;top:130px;background:radial-gradient(circle at 32% 30%,#fff6de,#f0e3c0 55%,#8a6a2a)"></span><span class="star" style="right:120px;top:110px;font-size:16px">✦</span>'},
-    {g:"g4",cat:"盲盒 / BLIND BOX",name:"月屿限定 · 盲盒",price:69,art:'<span class="ring" style="width:260px;height:260px;left:50%;top:86px;transform:translateX(-50%)"></span><span class="orb" style="width:96px;height:96px;left:50%;top:168px;transform:translateX(-50%);background:radial-gradient(circle at 36% 32%,#fffaf0,#f0e3c0 58%,#c9b384);box-shadow:0 0 44px rgba(240,227,192,.5)"></span><span class="star" style="left:56px;top:110px;font-size:14px">✦</span><span class="star" style="right:56px;top:150px;font-size:11px">✦</span>'},
-    {g:"g5",cat:"挂件 / CHARM",name:"星河漫游 · 挂件",price:32,art:'<span class="ring" style="width:300px;height:300px;right:-110px;bottom:30px"></span><span class="orb" style="width:110px;height:110px;left:58px;top:120px;background:radial-gradient(circle at 32% 30%,#efe6ff,#c9a8ff 55%,#5e2a8a)"></span><span class="star" style="right:90px;top:110px;font-size:17px">✦</span>'},
-    {g:"g6",cat:"色纸 / SHIKISHI",name:"雾岛来信 · 色纸",price:45,art:'<span class="ring" style="width:250px;height:250px;left:-70px;top:80px"></span><span class="orb" style="width:100px;height:100px;right:64px;top:130px;background:radial-gradient(circle at 32% 30%,#e2fff2,#8fffc9 55%,#1d6e4a)"></span><span class="star" style="left:120px;top:110px;font-size:15px">✦</span>'},
-    {g:"g7",cat:"吧唧 / CAN BADGE",name:"绯色夜话 · 吧唧",price:28,art:'<span class="ring" style="width:290px;height:290px;right:-90px;top:60px;border-color:rgba(255,179,217,.55)"></span><span class="orb" style="width:108px;height:108px;left:60px;top:140px;background:radial-gradient(circle at 32% 30%,#ffe2ec,#ff8fb3 55%,#8f1f3f)"></span><span class="star" style="right:110px;top:120px;font-size:16px">✦</span>'},
-    {g:"g8",cat:"明信片 / POSTCARD",name:"深蓝回声 · 明信片套装",price:19,art:'<span class="ring" style="width:230px;height:230px;left:44px;top:96px"></span><span class="orb" style="width:88px;height:88px;right:70px;top:150px;background:radial-gradient(circle at 32% 30%,#e2f0ff,#8fc3ff 55%,#1d4a8f)"></span><span class="star" style="left:90px;top:110px;font-size:14px">✦</span>'},
-    {g:"g9",cat:"手办 / FIGURE",name:"紫雾精灵 · Q版手办",price:128,art:'<span class="ring" style="width:310px;height:310px;left:50%;top:70px;transform:translateX(-50%)"></span><span class="orb" style="width:112px;height:112px;left:50%;top:160px;transform:translateX(-50%);background:radial-gradient(circle at 32% 30%,#f4e8ff,#c9a8ff 55%,#4a1d8f);box-shadow:0 0 46px rgba(201,168,255,.45)"></span><span class="star" style="left:60px;top:120px;font-size:15px">✦</span><span class="star" style="right:60px;top:160px;font-size:11px">✦</span>'},
-    {g:"g10",cat:"限定 / LIMITED",name:"月屿一周年 · 纪念套装",price:199,art:'<span class="ring" style="width:270px;height:270px;left:50%;top:84px;transform:translateX(-50%);border-color:rgba(240,227,192,.7)"></span><span class="ring" style="width:190px;height:190px;left:50%;top:124px;transform:translateX(-50%);border-color:rgba(240,227,192,.45)"></span><span class="orb" style="width:84px;height:84px;left:50%;top:178px;transform:translateX(-50%);background:radial-gradient(circle at 36% 32%,#fffaf0,#f0e3c0 58%,#a8874a);box-shadow:0 0 50px rgba(240,227,192,.6)"></span><span class="star" style="left:70px;top:120px;font-size:16px">✦</span><span class="star" style="right:70px;top:120px;font-size:16px">✦</span>'}
-  ];
-  const deck=document.getElementById("deckEl"),dots=document.getElementById("dots");
-  let order=items.map((_,i)=>i);
+  // clock
+  const wk=["日","一","二","三","四","五","六"];
+  function tick(){const d=new Date(),p=n=>String(n).padStart(2,"0");
+    document.getElementById("clock").textContent=`${p(d.getHours())} : ${p(d.getMinutes())} : ${p(d.getSeconds())}`;
+    document.getElementById("date").textContent=`${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日 · 星期${wk[d.getDay()]}`;}
+  tick();setInterval(tick,1000);
 
-  items.forEach((it,i)=>{
-    const el=document.createElement("article");
-    el.className="card";el.dataset.i=i;
-    el.innerHTML=`<div class="art ${it.g}">${it.art}</div><div class="shade"></div>
-      <div class="no">N°${String(i+1).padStart(2,"0")}</div>
-      <div class="info"><div class="cat">${it.cat}</div><h3>${it.name}</h3>
-      <div class="row"><div class="price">¥${it.price}<small>起</small></div><span class="want">想要</span></div></div>`;
-    el.addEventListener("click",()=>{ if(order[0]===i) next(); });
-    deck.appendChild(el);
-    const d=document.createElement("i");dots.appendChild(d);
+  // search -> Bing
+  document.getElementById("searchForm").addEventListener("submit",e=>{
+    e.preventDefault();const q=document.getElementById("q").value.trim();
+    if(q)open("https://www.bing.com/search?q="+encodeURIComponent(q),"_blank");
   });
-  const cards=[...deck.children],dotEls=[...dots.children];
 
-  function layout(fan=false){
-    order.forEach((idx,pos)=>{
-      const el=cards[idx];
-      const fp=Math.min(pos,4);
-      const rot=fan?(fp-2)*9:(pos===0?0:(pos%2?1:-1)*(2.5+Math.min(pos,5)*1.6));
-      const x=fan?(fp-2)*34:Math.min(pos,5)*7, y=fan?Math.abs(fp-2)*12:Math.min(pos,5)*9, s=1-Math.min(pos,6)*.03;
-      el.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg) scale(${s})`;
-      el.style.zIndex=100-pos;
-      el.style.opacity=pos>3?0:1;
-      el.style.pointerEvents=pos===0?"auto":"none";
+  // link tiles
+  const data={
+    watchGrid:[
+      ["哔","哔哩哔哩","番剧、影视、混剪","https://www.bilibili.com","linear-gradient(135deg,#ffb3d9,#ff7eb0)","rgba(255,158,207,.2)"],
+      ["腾","腾讯视频","电视剧、电影、综艺","https://v.qq.com","linear-gradient(135deg,#9fd8ff,#4a9eff)","rgba(159,216,255,.2)"],
+      ["爱","爱奇艺","热剧、电影、动漫","https://www.iqiyi.com","linear-gradient(135deg,#b8ffb3,#3ecf6e)","rgba(120,255,150,.18)"],
+      ["优","优酷","剧集、电影、纪录片","https://www.youku.com","linear-gradient(135deg,#c9a8ff,#7a4aff)","rgba(201,168,255,.2)"],
+      ["芒","芒果TV","综艺、甜剧大本营","https://www.mgtv.com","linear-gradient(135deg,#ffd9a3,#ff9a3c)","rgba(255,180,100,.2)"],
+      ["央","央视网","直播、新闻、纪录片","https://www.cctv.com","linear-gradient(135deg,#ffb3a3,#ff5a3c)","rgba(255,140,110,.2)"],
+      ["咪","咪咕视频","体育直播、影视","https://www.miguvideo.com","linear-gradient(135deg,#a3f0ff,#3cc8e8)","rgba(120,220,255,.2)"],
+      ["西","西瓜视频","影视解说、短剧","https://www.ixigua.com","linear-gradient(135deg,#ffc4c4,#ff6e6e)","rgba(255,140,140,.2)"]
+    ],
+    playGrid:[
+      ["云","网易云音乐","听歌、歌单、播客","https://music.163.com","linear-gradient(135deg,#ffb3a3,#e83c3c)","rgba(255,120,110,.2)"],
+      ["Q","QQ音乐","听歌、排行榜","https://y.qq.com","linear-gradient(135deg,#b8ffb3,#2ecf8a)","rgba(120,255,180,.18)"],
+      ["抖","抖音","短视频刷不停","https://www.douyin.com","linear-gradient(135deg,#a3f0ff,#ffb3d9)","rgba(159,216,255,.2)"],
+      ["快","快手","短视频、直播","https://www.kuaishou.com","linear-gradient(135deg,#ffd9a3,#ff7a3c)","rgba(255,170,100,.2)"],
+      ["红","小红书","种草、攻略、日常","https://www.xiaohongshu.com","linear-gradient(135deg,#ffc4d6,#ff4a7a)","rgba(255,140,180,.2)"],
+      ["微","微博","热搜、吃瓜第一线","https://weibo.com","linear-gradient(135deg,#ffe9a3,#ffb03c)","rgba(255,200,110,.2)"],
+      ["知","知乎","问答、长文、故事","https://www.zhihu.com","linear-gradient(135deg,#a3c8ff,#3c7ae8)","rgba(120,170,255,.2)"],
+      ["X","X","看看外面的世界","https://x.com","linear-gradient(135deg,#e8e8f0,#9a9ab0)","rgba(220,220,240,.18)"]
+    ],
+    toolsGrid:[
+      ["百","百度","搜一切","https://www.baidu.com","linear-gradient(135deg,#a3c8ff,#3c5ae8)","rgba(120,160,255,.2)"],
+      ["译","翻译","中英互译","https://fanyi.baidu.com","linear-gradient(135deg,#a3f0e8,#3cc8b8)","rgba(120,240,220,.18)"],
+      ["天","天气","出门先看天","https://www.weather.com.cn","linear-gradient(135deg,#a3e0ff,#3ca8e8)","rgba(120,200,255,.2)"],
+      ["地","地图","导航、找地方","https://ditu.amap.com","linear-gradient(135deg,#b8e8ff,#3c8ae8)","rgba(120,190,255,.2)"],
+      ["闲","闲鱼","淘好物、卖闲置","https://www.goofish.com","linear-gradient(135deg,#ffe9a3,#ffc83c)","rgba(255,210,110,.2)"],
+      ["淘","淘宝","买买买","https://www.taobao.com","linear-gradient(135deg,#ffd0a3,#ff7a1e)","rgba(255,170,100,.2)"],
+      ["京","京东","自营快、靠谱","https://www.jd.com","linear-gradient(135deg,#ffc4c4,#e83c3c)","rgba(255,130,130,.2)"],
+      ["拼","拼多多","便宜大碗","https://www.pinduoduo.com","linear-gradient(135deg,#ffc4d6,#e83c6e)","rgba(255,140,180,.2)"]
+    ],
+    mineGrid:[
+      ["站","我的网站","就是这里，月屿","https://kanhaizhixin-shop.go.altare.global","linear-gradient(135deg,#f0e3c0,#c9a85e)","rgba(240,227,192,.22)"],
+      ["码","GitHub","我的代码仓库","https://github.com/lxyaijrx/kanhaizhixin-shop","linear-gradient(135deg,#e8e8f0,#8a8aa0)","rgba(220,220,240,.18)"],
+      ["服","Altare 控制台","管理我的免费服务器","https://console.altare.gg","linear-gradient(135deg,#c9a8ff,#7a4aff)","rgba(201,168,255,.2)"],
+      ["设","Awwwards","顶级网页灵感","https://www.awwwards.com","linear-gradient(135deg,#ffb3d9,#c93c8f)","rgba(255,158,207,.2)"]
+    ]
+  };
+  Object.entries(data).forEach(([id,items])=>{
+    const box=document.getElementById(id);
+    items.forEach(([ic,name,desc,url,grad,glow])=>{
+      const a=document.createElement("a");
+      a.className="tile reveal";a.href=url;a.target="_blank";a.rel="noopener";
+      a.style.setProperty("--grad",grad);a.style.setProperty("--glow",glow);
+      a.innerHTML=`<div class="ic">${ic}</div><h3>${name}</h3><p>${desc}</p><div class="go">打开 →</div>`;
+      a.addEventListener("pointermove",e=>{
+        const r=a.getBoundingClientRect();
+        a.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
+        a.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");
+      });
+      box.appendChild(a);
     });
-    dotEls.forEach((d,i)=>d.classList.toggle("on",i===order[0]));
-  }
-  function next(){ order.push(order.shift()); layout(); }
-  deck.addEventListener("pointerenter",()=>layout(true));
-  deck.addEventListener("pointerleave",()=>layout(false));
-  document.getElementById("shuffleBtn").addEventListener("click",()=>{
-    order.sort(()=>Math.random()-.5); layout(true);
-    setTimeout(()=>layout(false),650);
   });
-  layout(true); setTimeout(()=>layout(false),1400);
 
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.14});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.1});
   document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </script>
 </body>
