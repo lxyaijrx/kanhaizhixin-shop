@@ -100,6 +100,21 @@
     .screening .sc-go i{font-size:16px}
   }
 
+  /* cosmos rotating gallery */
+  .cosmos{margin-top:76px;text-align:center}
+  .cosmos .ct{font-size:11px;letter-spacing:.6em;text-indent:.6em;color:var(--moon)}
+  .cosmos h2{margin-top:16px;font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:.14em;text-indent:.14em}
+  .cosmos .cs{margin-top:14px;font-size:13px;letter-spacing:.3em;text-indent:.3em;color:var(--muted);font-weight:300}
+  .stage{margin:56px auto 10px;height:340px;perspective:1400px;cursor:grab;touch-action:pan-y}
+  .stage:active{cursor:grabbing}
+  .ring3d{position:relative;width:210px;height:280px;margin:0 auto;transform-style:preserve-3d;will-change:transform}
+  .ring3d figure{position:absolute;inset:0;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.28);
+    box-shadow:0 30px 70px rgba(0,0,0,.55);backface-visibility:hidden;background:#101a44}
+  .ring3d img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .ring3d figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;text-align:left;
+    font-size:13px;letter-spacing:.22em;background:linear-gradient(180deg,transparent,rgba(3,4,10,.78))}
+  @media(max-width:640px){.stage{height:290px}.ring3d{width:170px;height:228px}}
+
   /* icon groups */
   .group{margin-top:64px;text-align:left}
   .ghead{display:flex;align-items:center;gap:18px;margin-bottom:28px}
@@ -198,6 +213,13 @@
     <span class="sc-txt"><b>月屿放映厅</b><small>我的云端放映厅 · 随时看片</small></span>
     <span class="sc-go"><span>进入放映厅</span><i aria-hidden="true">↗</i></span>
   </a>
+
+  <section class="cosmos reveal">
+    <div class="ct">COSMOS · MY COLLECTION</div>
+    <h2>我喜欢的世界</h2>
+    <div class="cs">雪山 · 湖 · 海 · 星空 — 拖动可以转</div>
+    <div class="stage" id="stage"><div class="ring3d" id="ring3d"></div></div>
+  </section>
 
   <div id="groups"></div>
 </main>
@@ -378,6 +400,36 @@
   document.getElementById("dock").innerHTML=dockApps.map(a=>a?
     `<a href="${a[2]}" target="_blank" rel="noopener" title="${a[1]}">${a[0]}${iconImg(a[2])}</a>`:
     `<span class="sep"></span>`).join("");
+
+  // cosmos rotating gallery
+  const pics=[
+    ["photo-1506905925346-21bda4d32df4","雪山之巅"],
+    ["photo-1519681393784-d120267933ba","星空雪峰"],
+    ["photo-1493246507139-91e8fad9978e","山湖之间"],
+    ["photo-1518837695005-2083093ee35b","海浪"],
+    ["photo-1470071459604-3b5ec3a7fe05","雾起山峦"],
+    ["photo-1441974231531-c6227db76b6e","森林深处"],
+    ["photo-1472214103451-9374bd1c798e","落日草甸"],
+    ["photo-1507525428034-b723cf961d3e","海边夏天"]
+  ];
+  const ring=document.getElementById("ring3d"),stage=document.getElementById("stage");
+  const R=340;
+  pics.forEach(([id,name],i)=>{
+    const f=document.createElement("figure");
+    f.style.transform=`rotateY(${i*45}deg) translateZ(${R}px)`;
+    f.innerHTML=`<img alt="${name}" loading="lazy" src="https://images.unsplash.com/${id}?q=80&w=560&auto=format&fit=crop"><figcaption>${name}</figcaption>`;
+    ring.appendChild(f);
+  });
+  let ang=0,vel=.12,dragging=false,lastX=0;
+  stage.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;stage.setPointerCapture(e.pointerId);});
+  stage.addEventListener("pointermove",e=>{if(!dragging)return;
+    const dx=e.clientX-lastX;lastX=e.clientX;ang+=dx*.28;vel=dx*.28;});
+  ["pointerup","pointercancel"].forEach(ev=>stage.addEventListener(ev,()=>dragging=false));
+  (function spin(){
+    if(!dragging){ang+=vel;vel+=(.12-vel)*.02;}
+    ring.style.transform=`rotateX(-6deg) rotateY(${ang}deg)`;
+    requestAnimationFrame(spin);
+  })();
 
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.08});
   document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
